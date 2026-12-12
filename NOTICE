@@ -1,0 +1,28 @@
+AltairZ80 source and disk images in this repository
+====================================================
+
+The setup script and documentation are MIT-licensed (see LICENSE).
+The items below carry their own terms.
+
+altairz80source.zip
+  AltairZ80 source by Peter Schorn, from
+  https://schorn.ch/altair_2.php ("Simulator Executables and Sources").
+  The source files carry an MIT-style license in their headers
+  (Copyright (c) 2002-2023, Peter Schorn): use, copy, modify, merge,
+  publish, distribute, sublicense and sell are permitted, provided the
+  copyright and permission notices are included. The SIMH-derived
+  files carry the same style of notice (Copyright (c) 1993-2022,
+  Robert M Supnik). One exception: the disassembler is by
+  Marat Fayzullin (c) 1995-1997, "Commercial use prohibited".
+  This zip is included unmodified.
+
+disks/
+  CP/M 2.2 disk images from the official AltairZ80 Linux package
+  (cpm2.dsk, app.dsk, i.dsk, appleiicpm.dsk, plus the cpm2 SIMH
+  command file). They contain CP/M and application programs
+  (Digital Research, Microsoft MBASIC, Pascal, Prolog, ...).
+  No redistribution license has been confirmed. They are included,
+  unmodified, for preservation and personal, non-commercial use.
+  All rights remain with their respective owners. If you are a
+  rights holder and want an image removed, please open an issue
+  and it will be taken down.
