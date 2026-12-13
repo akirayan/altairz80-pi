@@ -26,11 +26,22 @@ cd "$DEST/src"
 sed -e 's/-DHAVE_READLINE//g' -e 's/-DHAVE_PCRE_H//g' \
     -e 's/-lreadline//g' -e 's/-lpcre//g' \
     makefile_linux > makefile_local
+# Compile one file at a time (gcc -c per source) instead of upstream's
+# single all-files invocation: progress is visible and peak memory is
+# far lower, which matters on iSH.
+cat >> makefile_local <<'MAKEEOF'
+
+OBJ = $(SRC:.c=.o)
+altairz80_objs: $(OBJ)
+	$(GCC) $(OBJ) -lrt -ldl -o altairz80
+%.o: %.c $(HDR)
+	$(GCC) $(OPT) -D_GNU_SOURCE -DHAVE_GLOB -c $< -o $@
+MAKEEOF
 if [ "$(uname -s)" = "Darwin" ]; then
     # -lrt does not exist on macOS
     sed -i '' -e 's/-lrt//g' makefile_local
 fi
-make -f makefile_local OPT="${OPT:--O3}"
+make -f makefile_local altairz80_objs OPT="${OPT:--O3}"
 
 # CP/M 2.2 disks (only if not already present, so a used disk survives)
 for f in cpm2 cpm2.dsk app.dsk i.dsk appleiicpm.dsk; do
