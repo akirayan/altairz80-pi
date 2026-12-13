@@ -1,6 +1,7 @@
 #!/bin/sh
 # AltairZ80 (Peter Schorn / SIMH) + CP/M 2.2 setup for ARM64 Linux / x86_64 / macOS
 # Usage: sh setup-altairz80.sh [DEST]   (default: ~/altairz80)
+# Low-memory hosts (e.g. iSH on iPhone): OPT=-O0 sh setup-altairz80.sh
 set -eu
 
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -29,7 +30,7 @@ if [ "$(uname -s)" = "Darwin" ]; then
     # -lrt does not exist on macOS
     sed -i '' -e 's/-lrt//g' makefile_local
 fi
-make -f makefile_local
+make -f makefile_local OPT="${OPT:--O3}"
 
 # CP/M 2.2 disks (only if not already present, so a used disk survives)
 for f in cpm2 cpm2.dsk app.dsk i.dsk appleiicpm.dsk; do

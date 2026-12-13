@@ -38,6 +38,9 @@ sh altairz80-pi/setup-altairz80.sh
 どちらも任意機能なので、セットアップスクリプトはその define と
 リンク指定を外した `makefile_local` を生成してビルドする。
 追加パッケージなしで通る。macOS では `-lrt` も外す。
+iPhone の iSH のようにメモリの少ない環境では、全ソース一括の
+`-O3` コンパイルで落ちることがある。その場合は
+`OPT=-O0 sh setup-altairz80.sh` でビルドする。
 
 ## 検証状況
 

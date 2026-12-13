@@ -38,6 +38,9 @@ The official `makefile_linux` requires libpcre and readline headers.
 Both are optional features, so the setup script generates a
 `makefile_local` with those defines and link flags removed and builds
 with no extra packages. On macOS it also removes `-lrt`.
+On low-memory hosts such as iSH on iPhone, where the single `-O3`
+compile of all sources can exhaust memory, build with
+`OPT=-O0 sh setup-altairz80.sh` instead.
 
 ## Verified
 
